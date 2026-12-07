@@ -26,7 +26,7 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 
-from dataset.BPI_dt import (
+from dataset.monthly_bpi import (
     ratio_rapid_kl,
     unique_months,
     ratio_mrt_feeder,

@@ -8,7 +8,7 @@ import pandas as pd
 # Add parent directory to sys.path
 sys.path.append(str(Path(__file__).resolve().parents[1]))
 
-from dataset.BPI_dt import bpi_rapid_kl, bpi_mrt_feeder
+from dataset.monthly_bpi import bpi_rapid_kl, bpi_mrt_feeder
 
 @st.cache_data
 def get_violin(df_rapid, df_mrt):

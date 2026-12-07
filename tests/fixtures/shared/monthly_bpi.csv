@@ -1,0 +1,5 @@
+network,route_id,route,route_short_name,route_long_name,month,n,n_on_time,n_early,n_late,otp,mae_ratio,BPI
+MRT Feeder,T100,T100,,,2026-08,10,8,1,1,0.8,0.1,0.72
+Rapid KL Bus,T2000,T200 (Gombak ~ UIA),T200,Gombak ~ UIA,2026-08,20,15,3,2,0.75,1.5,0.0
+MRT Feeder,T100,T100,,,2026-09,4,3,0,1,0.75,0.2,0.6
+Rapid KL Bus,T2000,T200 (Gombak ~ UIA),T200,Gombak ~ UIA,2026-09,8,6,1,1,0.75,0.4,0.45
