@@ -1,4 +1,4 @@
-"""Helpers shared by the loaders in BPI_dt.py, Daily_bpi.py and Stop_dt.py."""
+"""Helpers shared by the loaders monthly_bpi, daily_bpi and stop_otp."""
 
 from pathlib import Path
 

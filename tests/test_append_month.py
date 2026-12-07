@@ -12,7 +12,7 @@ import pandas as pd
 import pytest
 
 import dataset.common
-from dataset import BPI_dt
+from dataset import monthly_bpi
 from scripts import append_month as am
 
 SHARED = ["monthly_bpi", "daily_bpi", "stop_otp"]
@@ -81,7 +81,11 @@ def test_good_month_is_added(data_dir, month_dir):
 def test_dashboard_sees_new_month(monkeypatch, data_dir, month_dir):
     am.append_month("202610", month_dir, data_dir)
     monkeypatch.setattr(dataset.common, "DATA_DIR", data_dir)
-    assert list(BPI_dt.unique_months()) == ["2026-08", "2026-09", "2026-10"]
+    assert list(monthly_bpi.unique_months()) == [
+        "2026-08",
+        "2026-09",
+        "2026-10",
+    ]
 
 
 def test_missing_final_newline_does_not_glue_rows(data_dir, month_dir):

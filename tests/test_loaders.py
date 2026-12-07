@@ -11,7 +11,7 @@ import pandas as pd
 import pytest
 
 import dataset.common
-from dataset import BPI_dt, Daily_bpi, Stop_dt
+from dataset import daily_bpi, monthly_bpi, stop_otp
 
 RAPID_ROUTE = "T200 (Gombak ~ UIA)"
 
@@ -45,7 +45,7 @@ def test_ratio_rapid_kl():
             "ratio_late": [0.1, 0.125],
         }
     )
-    pd.testing.assert_frame_equal(BPI_dt.ratio_rapid_kl(), expected)
+    pd.testing.assert_frame_equal(monthly_bpi.ratio_rapid_kl(), expected)
 
 
 def test_ratio_mrt_feeder():
@@ -62,7 +62,7 @@ def test_ratio_mrt_feeder():
             "ratio_late": [0.1, 0.25],
         }
     )
-    pd.testing.assert_frame_equal(BPI_dt.ratio_mrt_feeder(), expected)
+    pd.testing.assert_frame_equal(monthly_bpi.ratio_mrt_feeder(), expected)
 
 
 def test_bpi_rapid_kl_caps_rmae_at_one():
@@ -76,7 +76,7 @@ def test_bpi_rapid_kl_caps_rmae_at_one():
             "BPI": [0.0, 0.45],
         }
     )
-    pd.testing.assert_frame_equal(BPI_dt.bpi_rapid_kl(), expected)
+    pd.testing.assert_frame_equal(monthly_bpi.bpi_rapid_kl(), expected)
 
 
 def test_bpi_mrt_feeder():
@@ -89,11 +89,11 @@ def test_bpi_mrt_feeder():
             "BPI": [0.72, 0.6],
         }
     )
-    pd.testing.assert_frame_equal(BPI_dt.bpi_mrt_feeder(), expected)
+    pd.testing.assert_frame_equal(monthly_bpi.bpi_mrt_feeder(), expected)
 
 
 def test_unique_months_sorted():
-    assert list(BPI_dt.unique_months()) == ["2026-08", "2026-09"]
+    assert list(monthly_bpi.unique_months()) == ["2026-08", "2026-09"]
 
 
 def test_daily_rapid_kl():
@@ -105,7 +105,7 @@ def test_daily_rapid_kl():
             "BPI": [0.0, 0.45],
         }
     )
-    pd.testing.assert_frame_equal(Daily_bpi.daily_rapid_kl(), expected)
+    pd.testing.assert_frame_equal(daily_bpi.daily_rapid_kl(), expected)
 
 
 def test_daily_mrt_feeder():
@@ -117,7 +117,7 @@ def test_daily_mrt_feeder():
             "BPI": [0.7, 0.6],
         }
     )
-    pd.testing.assert_frame_equal(Daily_bpi.daily_mrt_feeder(), expected)
+    pd.testing.assert_frame_equal(daily_bpi.daily_mrt_feeder(), expected)
 
 
 def test_stop_rapid_kl():
@@ -135,7 +135,7 @@ def test_stop_rapid_kl():
             "ratio_late": [0.1, 0.0, 0.125],
         }
     )
-    pd.testing.assert_frame_equal(Stop_dt.stop_rapid_kl(), expected)
+    pd.testing.assert_frame_equal(stop_otp.stop_rapid_kl(), expected)
 
 
 def test_stop_mrt_feeder():
@@ -153,12 +153,12 @@ def test_stop_mrt_feeder():
             "ratio_late": [0.1, 0.25],
         }
     )
-    pd.testing.assert_frame_equal(Stop_dt.stop_mrt_feeder(), expected)
+    pd.testing.assert_frame_equal(stop_otp.stop_mrt_feeder(), expected)
 
 
 def test_list_route_only_latest_month():
     # T300 only ran in August, so it is not offered (review item 4)
-    assert list(Stop_dt.list_route()) == ["T100", RAPID_ROUTE]
+    assert list(stop_otp.list_route()) == ["T100", RAPID_ROUTE]
 
 
 def test_cache_is_cleared_between_tests(data_dir: Path):
@@ -168,4 +168,4 @@ def test_cache_is_cleared_between_tests(data_dir: Path):
         "n,n_on_time,n_early,n_late,otp,mae_ratio,BPI\n"
         "MRT Feeder,T999,T999,,,2027-01,1,1,0,0,1.0,0.0,1.0\n"
     )
-    assert list(BPI_dt.unique_months()) == ["2027-01"]
+    assert list(monthly_bpi.unique_months()) == ["2027-01"]
