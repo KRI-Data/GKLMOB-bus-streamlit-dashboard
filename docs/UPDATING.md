@@ -27,7 +27,7 @@ folder and add the operator to each name:
 From the repo root:
 
 ```bash
-python -m scripts.append_month 202610 path/to/that/folder
+uv run python -m scripts.append_month 202610 path/to/that/folder
 ```
 
 The script checks all 6 files first and writes nothing if:
@@ -35,6 +35,7 @@ The script checks all 6 files first and writes nothing if:
 - a file or column is missing;
 - a file contains another month or duplicate rows;
 - a file has empty cells or non-numeric values (MRT route names may be blank);
+- a count is not a whole number >= 0, or a row has `n = 0` (no trips);
 - a Rapid KL row has no route name, because the route label is built from it
   and a blank one breaks the Route page.
 
@@ -44,7 +45,8 @@ delete any leftover `dataset/.*.tmp` files and check `git status` first.
 
 ## 4. Check and publish
 
-1. Run `streamlit run app.py`, pick the new month and check every chart.
+1. Run `uv run pytest`, then `uv run streamlit run app.py`; pick the new
+   month and check every chart.
 2. Commit `dataset/monthly_bpi.csv`, `dataset/daily_bpi.csv` and
    `dataset/stop_otp.csv`, open a PR and merge to main.
 3. Reboot the app on share.streamlit.io if it does not refresh.

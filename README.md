@@ -21,15 +21,36 @@ The dashboard shows:
 
 ## Getting started
 
-Requires Python 3.11.
+Requires Python 3.11 or later and [uv](https://docs.astral.sh/uv/).
 
 ```bash
-pip install -r requirements.txt
-streamlit run app.py
+uv sync                      # create .venv and install the locked versions
+uv run streamlit run app.py
 ```
 
 Run from the repository root. The app reads data with relative paths such as
 `dataset/monthly_bpi.csv`.
+
+## Development
+
+```bash
+uv run pytest                # tests (under 1 second, no real data touched)
+uv run ruff check config.py dataset scripts tests     # lint
+uv run black config.py dataset scripts tests          # format (79 chars)
+```
+
+The page code in `app.py`, `sections/` and `graphs/` has not been brought up
+to these standards yet, so it is left out of the commands above.
+
+Dependencies are declared in `pyproject.toml` and locked in `uv.lock`. To
+change one, use `uv add` or `uv remove`, then regenerate `requirements.txt`
+(read by Streamlit Community Cloud):
+
+```bash
+uv export --format requirements-txt --no-dev > requirements.txt
+```
+
+Never edit `requirements.txt` by hand.
 
 ## Project structure
 
@@ -37,13 +58,17 @@ Run from the repository root. The app reads data with relative paths such as
 GKLMOB-BUS-DASHBOARD/
 ├── app.py                     # Main Streamlit app
 ├── config.py                  # Network names, shared by the app and the scripts
-├── requirements.txt           # Pinned dependencies
+├── pyproject.toml             # Dependencies and tool settings
+├── uv.lock                    # Exact versions of every package
+├── requirements.txt           # Generated from uv.lock, for Community Cloud
 ├── .streamlit/                # Theme and dashboard format
-├── dataset/                   # Loaders and the 3 shared data files
-│   ├── monthly_bpi.csv
-│   ├── daily_bpi.csv
-│   └── stop_otp.csv
-├── scripts/                   # Data tools (run with python -m)
+├── dataset/                   # The 3 shared data files and their loaders
+│   ├── monthly_bpi.csv / .py
+│   ├── daily_bpi.csv / .py
+│   ├── stop_otp.csv / .py
+│   └── common.py              # Helpers shared by the loaders
+├── scripts/                   # Data tools (run with uv run python -m)
+├── tests/                     # pytest tests and small fixture files
 ├── docs/                      # Maintenance guides
 ├── graphs/                    # Plotly figure builders and shared widgets
 ├── sections/                  # One module per page
