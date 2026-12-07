@@ -23,3 +23,7 @@ line-length = 79
 
 [tool.ruff]
 line-length = 79
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
