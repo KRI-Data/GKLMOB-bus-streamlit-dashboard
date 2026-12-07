@@ -81,6 +81,9 @@ def check_values(name, df, source):
         if col in COUNTS:
             if (values % 1 != 0).any() or (values < 0).any():
                 raise ValueError(f"{source}: column {col} must hold whole numbers >= 0")
+            if col == "n" and (values == 0).any():
+                raise ValueError(f"{source}: {int((values == 0).sum())} rows have n = 0 "
+                                 "(no trips, so the ratios would divide by zero)")
             values = values.astype("int64")
         df[col] = values
     return df
